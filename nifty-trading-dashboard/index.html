@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nifty AI Trading Dashboard | Premium Analytics</title>
+    <meta name="description" content="A premium AI-powered trading dashboard for Nifty updates and insights.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <h2>Nifty<span>AI</span></h2>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a>
+                <a href="#"><i data-lucide="bar-chart-2"></i> <span>Markets</span></a>
+                <a href="#"><i data-lucide="wallet"></i> <span>Portfolio</span></a>
+                <a href="#"><i data-lucide="zap"></i> <span>AI Insights</span></a>
+                <a href="#"><i data-lucide="history"></i> <span>History</span></a>
+                <a href="#"><i data-lucide="settings"></i> <span>Settings</span></a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ankit" alt="User Avatar" class="avatar">
+                <div class="user-info">
+                    <span class="name">Ankit Kumar</span>
+                    <span class="status">Pro Trader</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar glass">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search markets, stocks, indices...">
+                </div>
+                <div class="header-actions">
+                    <div class="market-status glass">
+                        <span class="status-dot"></span>
+                        <span id="market-label">Market Open</span>
+                    </div>
+                    <button class="icon-btn glass"><i data-lucide="bell"></i></button>
+                    <div class="current-date glass">
+                        <i data-lucide="calendar"></i>
+                        <span id="header-date">Feb 28, 2026</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Stats Row -->
+                <div class="stats-container">
+                    <div class="stat-card glass animate-slide-up">
+                        <div class="stat-header">
+                            <span class="label">NIFTY 50</span>
+                            <div class="trend up"><i data-lucide="arrow-up-right"></i> +1.24%</div>
+                        </div>
+                        <div class="value" id="nifty-value">22,145.60</div>
+                        <div class="chart-mini" id="nifty-mini-chart"></div>
+                    </div>
+                    <div class="stat-card glass animate-slide-up" style="animation-delay: 0.1s;">
+                        <div class="stat-header">
+                            <span class="label">Total Equity</span>
+                            <div class="trend up"><i data-lucide="arrow-up-right"></i> +3.5%</div>
+                        </div>
+                        <div class="value">₹12,45,000</div>
+                        <div class="sub-value">Simulated Portfolio</div>
+                    </div>
+                    <div class="stat-card glass animate-slide-up" style="animation-delay: 0.2s;">
+                        <div class="stat-header">
+                            <span class="label">Daily P&L</span>
+                            <div class="trend down"><i data-lucide="arrow-down-right"></i> -0.4%</div>
+                        </div>
+                        <div class="value loss">₹-4,250</div>
+                        <div class="sub-value">Open Positions: 4</div>
+                    </div>
+                </div>
+
+                <!-- Main Chart -->
+                <div class="main-chart-container glass animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="chart-header">
+                        <h3>Nifty 50 Performance</h3>
+                        <div class="time-filters">
+                            <button class="filter-btn">1D</button>
+                            <button class="filter-btn active">1W</button>
+                            <button class="filter-btn">1M</button>
+                            <button class="filter-btn">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder" id="main-trading-preview">
+                        <!-- Chart will be rendered here -->
+                        <div class="loading-chart">Initializing Market Data...</div>
+                    </div>
+                </div>
+
+                <!-- AI Insights Section -->
+                <div class="secondary-panel animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="ai-insights glass">
+                        <div class="panel-header">
+                            <h3><i data-lucide="sparkles"></i> AI Insights</h3>
+                            <span class="tag">Live Analysis</span>
+                        </div>
+                        <div class="insight-content" id="ai-insight-text">
+                            Analyzing market sentiment... The Nifty 50 shows strong resistance at 22,200. Bullish
+                            momentum expected if it breaks above.
+                        </div>
+                    </div>
+
+                    <div class="market-news glass">
+                        <div class="panel-header">
+                            <h3>Market News</h3>
+                        </div>
+                        <div class="news-list" id="news-list">
+                            <div class="news-item">
+                                <span class="news-time">10 mins ago</span>
+                                <p>Nifty 50 approaches key resistance level at 22,250.</p>
+                            </div>
+                            <div class="news-item">
+                                <span class="news-time">30 mins ago</span>
+                                <p>IT Sector shows strength despite global tech sell-off.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-trades glass">
+                        <div class="panel-header">
+                            <h3>Recent Trades</h3>
+                        </div>
+                        <div class="trades-list" id="trades-list">
+                            <!-- Trades will be dynamically added -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
